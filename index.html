@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backline — The Operating Partner Behind Creator Businesses</title>
+<meta name="description" content="Backline partners with creators to launch digital products and run the business behind their audience. No upfront cost, pure revenue share." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080a;
+    --bg-2: #0f0f12;
+    --bg-3: #15151a;
+    --bg-card: #111114;
+    --border: #1f1f24;
+    --border-2: #2a2a32;
+    --border-3: #3a3a45;
+    --text: #f7f7f8;
+    --text-2: #a8a8b3;
+    --text-3: #6c6c7a;
+    --accent: #e11d48;
+    --accent-2: #f43f5e;
+    --accent-hover: #be123c;
+    --accent-glow: rgba(225, 29, 72, 0.18);
+    --accent-glow-strong: rgba(225, 29, 72, 0.35);
+    --max: 1200px;
+    --radius: 14px;
+    --radius-lg: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(225, 29, 72, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(225, 29, 72, 0.04) 0%, transparent 40%);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: 'Syne', 'Inter', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 8, 10, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 20px var(--accent-glow-strong);
+    position: relative;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 4px;
+    background: var(--bg);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-2);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:not(.btn):hover { color: var(--text); }
+  .nav-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:not(.btn):hover::after { width: 100%; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 40px var(--accent-glow);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--accent), 0 14px 50px var(--accent-glow-strong); }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-secondary {
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    border: 1px solid var(--border-2);
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover { border-color: var(--border-3); background: rgba(255,255,255,0.07); }
+  .btn-lg { padding: 15px 30px; font-size: 15px; }
+  .btn .arrow { transition: transform 0.2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 100px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.85;
+    filter: contrast(1.05) brightness(0.85) saturate(1.1);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, transparent 0%, var(--bg) 80%),
+      linear-gradient(180deg, rgba(8,8,10,0.4) 0%, rgba(8,8,10,0.85) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* Orbital graphic */
+  .orbit {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 1100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(225, 29, 72, 0.12);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .orbit-ring.r1 { width: 380px; height: 380px; animation: spin 30s linear infinite; }
+  .orbit-ring.r2 { width: 580px; height: 580px; border-color: rgba(225, 29, 72, 0.08); animation: spin 60s linear infinite reverse; }
+  .orbit-ring.r3 { width: 820px; height: 820px; border-color: rgba(225, 29, 72, 0.05); animation: spin 90s linear infinite; }
+  .orbit-ring.r4 { width: 1080px; height: 1080px; border-color: rgba(225, 29, 72, 0.03); }
+  .orbit-ring::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+  }
+  .orbit-ring.r2::after { background: var(--accent-2); }
+  @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent) 40%, var(--accent-hover) 80%);
+    box-shadow:
+      0 0 80px var(--accent-glow-strong),
+      0 0 160px var(--accent-glow),
+      inset -20px -20px 60px rgba(0,0,0,0.4);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -52%) scale(1.03); }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-2);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-2);
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1 {
+    font-size: clamp(44px, 7vw, 84px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+  }
+  h1 .accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+  .hero p.lead {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(17px, 1.4vw, 20px);
+    color: var(--text-2);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    line-height: 1.55;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Marquee */
+  .marquee {
+    margin-top: 80px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.01);
+  }
+  .marquee::before, .marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+  .marquee::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    animation: scroll 35s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-3);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+  .marquee-item::after {
+    content: '◆';
+    color: var(--accent);
+    opacity: 0.4;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(225, 29, 72, 0.2);
+    border-radius: 999px;
+  }
+  h2 {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  h2 .accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-sub {
+    font-size: 18px;
+    color: var(--text-2);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  /* COMPARISON */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .compare-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: relative;
+  }
+  .compare-card.bad { opacity: 0.7; }
+  .compare-card.good {
+    background: linear-gradient(180deg, rgba(225, 29, 72, 0.06) 0%, var(--bg-card) 100%);
+    border-color: rgba(225, 29, 72, 0.25);
+    box-shadow: 0 20px 60px rgba(225, 29, 72, 0.08);
+  }
+  .compare-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .compare-card .tagline {
+    font-size: 13px;
+    color: var(--text-3);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .compare-card.good .tagline { color: var(--accent); }
+  .compare-list { list-style: none; }
+  .compare-list li {
+    padding: 12px 0;
+    font-size: 15px;
+    color: var(--text-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .compare-list li:first-child { border-top: none; padding-top: 0; }
+  .compare-list .icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .icon.x { background: rgba(255,255,255,0.06); color: var(--text-3); }
+  .icon.check { background: var(--accent); color: #fff; box-shadow: 0 0 12px var(--accent-glow); }
+  .compare-card.good .compare-list li { color: var(--text); }
+
+  /* SERVICES GRID */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, var(--accent-glow));
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .service-card:hover {
+    border-color: var(--border-3);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-glow), transparent);
+    border: 1px solid rgba(225, 29, 72, 0.2);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .service-icon svg { width: 22px; height: 22px; }
+  .service-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .service-card p {
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* BENEFITS 2x2 */
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+  .benefit-card:hover { border-color: var(--border-3); transform: translateY(-3px); }
+  .benefit-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .benefit-content h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .benefit-content p {
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  /* FEATURES — alternating */
+  .feature-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+  }
+  .feature-block:last-child { margin-bottom: 0; }
+  .feature-block.reverse > .feature-text { order: 2; }
+  .feature-text h3 {
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .feature-text p {
+    color: var(--text-2);
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .feature-tag {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .feature-visual {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-2);
+    background: var(--bg-card);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .feature-visual:hover { transform: translateY(-6px) scale(1.01); }
+  .feature-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(8,8,10,0.7) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .feature-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.55;
+    filter: contrast(1.1) brightness(0.7) saturate(1.15);
+  }
+  .feature-visual .mockup-browser {
+    z-index: 2;
+  }
+  .visual-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  /* Product Mockup — Browser Frame */
+  .mockup-browser {
+    position: absolute;
+    inset: 32px;
+    background: #0d0d10;
+    border: 1px solid var(--border-2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+  }
+  .mockup-chrome {
+    background: #15151a;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mockup-chrome .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2a2a32;
+  }
+  .mockup-chrome .url {
+    flex: 1;
+    margin-left: 12px;
+    background: #0a0a0d;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: var(--text-3);
+    font-family: 'Inter', sans-serif;
+  }
+  .mockup-body {
+    flex: 1;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Mockup 1 — Sales Page */
+  .sp-eyebrow {
+    display: inline-block;
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .sp-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .sp-headline span { color: var(--accent); }
+  .sp-sub {
+    font-size: 11px;
+    color: var(--text-2);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .sp-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px var(--accent-glow);
+    margin-bottom: 14px;
+  }
+  .sp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .sp-bullets li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 10px;
+    color: var(--text-2);
+    padding: 4px 0;
+  }
+  .sp-bullets li::before {
+    content: '✓';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent-glow);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Mockup 2 — Launch Calendar */
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .cal-pill {
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--text-3);
+    font-weight: 500;
+    position: relative;
+  }
+  .cal-day.scheduled {
+    background: var(--accent-glow);
+    border-color: rgba(225, 29, 72, 0.3);
+    color: var(--text);
+  }
+  .cal-day.scheduled::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+  }
+  .cal-day.live {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow-strong);
+  }
+  .cal-legend {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 9px;
+    color: var(--text-3);
+  }
+  .cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cal-legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* Mockup 3 — Revenue Notifications */
+  .notif-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .notif {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(8px);
+  }
+  .notif.new {
+    background: linear-gradient(90deg, var(--accent-glow), transparent);
+    border-color: rgba(225, 29, 72, 0.3);
+    animation: notifPop 2.5s ease-in-out infinite;
+  }
+  @keyframes notifPop {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { box-shadow: 0 0 0 8px transparent; }
+  }
+  .notif-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .notif-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .notif-text .title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .notif-text .meta {
+    font-size: 9px;
+    color: var(--text-3);
+  }
+  .notif-amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .stat-bar {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .stat-bar-label { font-size: 10px; color: var(--text-3); }
+  .stat-bar-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* STACK SECTION */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stack-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px 28px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .stack-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .stack-card:hover::before { opacity: 1; }
+  .stack-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px var(--accent-glow-strong);
+  }
+  .stack-card:hover .stack-icon { transform: scale(1.08) rotate(-3deg); }
+  .stack-icon {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, rgba(225, 29, 72, 0.15), transparent 70%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stack-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stack-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stack-card p {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  /* PROCESS */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+  }
+  .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent, var(--accent), transparent, var(--accent));
+    opacity: 0.3;
+    z-index: 0;
+  }
+  .process-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .process-step:hover { border-color: var(--border-3); transform: translateY(-3px); }
+  .process-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 0 24px var(--accent-glow);
+  }
+  .process-step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .process-step p {
+    color: var(--text-2);
+    font-size: 14px;
+  }
+
+  /* MID CTA */
+  .mid-cta {
+    text-align: center;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .mid-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, var(--accent-glow-strong) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .mid-cta > * { position: relative; z-index: 1; }
+  .mid-cta h2 { max-width: 760px; margin: 0 auto 20px; }
+  .mid-cta p { color: var(--text-2); max-width: 580px; margin: 0 auto 36px; font-size: 18px; }
+
+  /* FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; }
+  details {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  details[open] { border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+  summary {
+    cursor: pointer;
+    padding: 24px 28px;
+    font-weight: 600;
+    font-size: 17px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-2);
+    flex-shrink: 0;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-size: 12px 1.5px, 1.5px 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--text-2);
+    transition: all 0.2s;
+  }
+  details[open] summary::after {
+    background-size: 12px 1.5px, 0 0;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  details p {
+    padding: 0 28px 24px;
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    text-align: center;
+    padding: 140px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .footer-cta > * { position: relative; }
+  .footer-cta h2 { max-width: 820px; margin: 0 auto 36px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 56px 24px 36px;
+    background: var(--bg-2);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 10px; }
+  .footer-brand p { color: var(--text-3); font-size: 14px; }
+  .footer-meta { text-align: right; color: var(--text-3); font-size: 13px; }
+  .footer-meta a { color: var(--text-2); transition: color 0.2s; display: block; margin-bottom: 6px; }
+  .footer-meta a:hover { color: var(--text); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .nav-links { gap: 18px; }
+    .nav-links a:not(.btn) { display: none; }
+    .compare-grid, .services, .benefits, .process-grid, .stack-grid { grid-template-columns: 1fr; }
+    .feature-block { grid-template-columns: 1fr; gap: 32px; margin-bottom: 80px; }
+    .feature-block.reverse > .feature-text { order: 0; }
+    .process-grid::before { display: none; }
+    section { padding: 80px 20px; }
+    .hero { padding: 60px 20px 60px; }
+    .orbit { width: 700px; height: 700px; top: -40px; }
+    .footer-inner { grid-template-columns: 1fr; text-align: center; }
+    .footer-meta { text-align: center; }
+    .stack-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .stack-grid { grid-template-columns: 1fr; }
+    .benefit-card { flex-direction: column; gap: 12px; }
+    .benefit-num { font-size: 32px; }
+  }
+
+  /* FADE IN ON SCROLL */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .stagger > * { transition-delay: 0s; }
+  .stagger > *:nth-child(2) { transition-delay: 0.08s; }
+  .stagger > *:nth-child(3) { transition-delay: 0.16s; }
+  .stagger > *:nth-child(4) { transition-delay: 0.24s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="logo-mark"></span>Backline</a>
+    <div class="nav-links">
+      <a href="#why">Why us</a>
+      <a href="#how">How it works</a>
+      <a href="#stack">Stack</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary">Book a Call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <video class="hero-video" autoplay loop muted playsinline poster="assets/hero.png">
+    <source src="assets/hero.mp4" type="video/mp4">
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="orbit">
+    <div class="orbit-ring r4"></div>
+    <div class="orbit-ring r3"></div>
+    <div class="orbit-ring r2"></div>
+    <div class="orbit-ring r1"></div>
+    <div class="orbit-core"></div>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow"><span class="pulse"></span>For creators with 10K+ engaged followers</span>
+    <h1>Your audience is a business.<br><span class="accent">Backline runs it.</span></h1>
+    <p class="lead">We partner with creators to launch digital products — handling offer design, copy, funnels, and launches end-to-end. You stay focused on content. We split the revenue.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary btn-lg">Book a Partnership Call <span class="arrow">→</span></a>
+      <a href="#how" class="btn btn-secondary btn-lg">See How It Works</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Offer Design</span>
+    <span class="marquee-item">Sales Page Copywriting</span>
+    <span class="marquee-item">VSL Scripting</span>
+    <span class="marquee-item">Launch Sequences</span>
+    <span class="marquee-item">Backend Infrastructure</span>
+    <span class="marquee-item">Revenue Split</span>
+    <span class="marquee-item">Story-Driven Launches</span>
+    <span class="marquee-item">Product Architecture</span>
+    <span class="marquee-item">Offer Design</span>
+    <span class="marquee-item">Sales Page Copywriting</span>
+    <span class="marquee-item">VSL Scripting</span>
+    <span class="marquee-item">Launch Sequences</span>
+    <span class="marquee-item">Backend Infrastructure</span>
+    <span class="marquee-item">Revenue Split</span>
+    <span class="marquee-item">Story-Driven Launches</span>
+    <span class="marquee-item">Product Architecture</span>
+  </div>
+</div>
+
+<section id="why">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Why Backline</span>
+      <h2>The hard part of monetizing<br>an audience? <span class="accent">We do it.</span></h2>
+      <p class="section-sub">Most creators try to figure out the business side themselves. It's why most never launch — or launch once and never again.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card bad fade-in">
+        <h3>Going Solo</h3>
+        <div class="tagline">The hard way</div>
+        <ul class="compare-list">
+          <li><span class="icon x">×</span>Spend months learning copy, funnels, and tech</li>
+          <li><span class="icon x">×</span>Hire freelancers from Upwork and pray</li>
+          <li><span class="icon x">×</span>Pay $5K-$25K upfront for an agency</li>
+          <li><span class="icon x">×</span>Launch once, burn out, never relaunch</li>
+          <li><span class="icon x">×</span>Trade your audience's attention for nothing</li>
+        </ul>
+      </div>
+      <div class="compare-card good fade-in">
+        <h3>With Backline</h3>
+        <div class="tagline">The operator way</div>
+        <ul class="compare-list">
+          <li><span class="icon check">✓</span>Proven stack handles copy, funnels, and tech</li>
+          <li><span class="icon check">✓</span>One team. One process. End-to-end ownership</li>
+          <li><span class="icon check">✓</span>Zero upfront. Pure revenue share</li>
+          <li><span class="icon check">✓</span>Repeat launches built in from day one</li>
+          <li><span class="icon check">✓</span>Turn attention into recurring product revenue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">What we do</span>
+      <h2>Three things. <span class="accent">Done right.</span></h2>
+      <p class="section-sub">From offer design to launch day, every layer handled by a single team running a single playbook.</p>
+    </div>
+    <div class="services stagger">
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Build the offer</h3>
+        <p>We find what your audience actually needs and design a digital product they'll buy — course, mentorship, community, or hybrid.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Build the machine</h3>
+        <p>Sales pages, VSL scripts, launch sequences, backend setup. All written and built by our in-house tech stack.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Run the launch</h3>
+        <p>14-day story-driven launches that build demand and convert. You post. We orchestrate. Revenue splits automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">The advantage</span>
+      <h2>Why partners <span class="accent">stay partners.</span></h2>
+      <p class="section-sub">Most operators handle one piece. We handle the whole business behind the audience.</p>
+    </div>
+    <div class="benefits stagger">
+      <div class="benefit-card fade-in">
+        <div class="benefit-num">01</div>
+        <div class="benefit-content">
+          <h3>Zero upfront cost</h3>
+          <p>You don't pay us to find out if it works. We earn when you earn — fully aligned from call one.</p>
+        </div>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-num">02</div>
+        <div class="benefit-content">
+          <h3>Full-stack execution</h3>
+          <p>One team owns offer, copy, funnel, and launch. No handoffs, no freelancer chains, no missed details.</p>
+        </div>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-num">03</div>
+        <div class="benefit-content">
+          <h3>Built for repeat launches</h3>
+          <p>The infrastructure stays after launch one. Relaunches in months two, four, and six are baked into the system.</p>
+        </div>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-num">04</div>
+        <div class="benefit-content">
+          <h3>Proprietary tech stack</h3>
+          <p>Ghostwriter writes copy. Synthesise builds product. A proven launch playbook closes. You get tools, not just a team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">Inside the work</span>
+      <h2>What we ship<br>between calls.</h2>
+    </div>
+
+    <div class="feature-block">
+      <div class="feature-text fade-in">
+        <span class="feature-tag">Offer Design</span>
+        <h3>From audience signal to a product they'll actually buy.</h3>
+        <p>We dig into your audience — what they ask, what they struggle with, what they're already paying for elsewhere. Then we build the offer: the format, the price, the promise, and the transformation.</p>
+        <a href="#contact" class="btn btn-secondary">See an example <span class="arrow">→</span></a>
+      </div>
+      <div class="feature-visual v1 fade-in">
+        <video class="feature-bg" autoplay loop muted playsinline poster="assets/feat-bg-1.png" data-feat="1">
+          <source src="assets/feat-1.mp4" type="video/mp4">
+        </video>
+        <div class="visual-grid"></div>
+        <div class="mockup-browser">
+          <div class="mockup-chrome">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="url">creator-product.com/launch</div>
+          </div>
+          <div class="mockup-body">
+            <span class="sp-eyebrow">Limited cohort · 50 spots</span>
+            <div class="sp-headline">Build a real business <span>around your audience.</span></div>
+            <p class="sp-sub">12-week mentorship for creators ready to launch their first $50K product. Direct access, weekly calls, full backend.</p>
+            <span class="sp-cta">Enroll Now — $1,997 →</span>
+            <ul class="sp-bullets">
+              <li>12 weekly group coaching calls</li>
+              <li>Private community + accountability</li>
+              <li>Done-for-you funnel + sales page</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-block reverse">
+      <div class="feature-text fade-in">
+        <span class="feature-tag">Sales Infrastructure</span>
+        <h3>Sales pages and VSLs that do the heavy lifting.</h3>
+        <p>Headlines, hooks, objection handlers, guarantees. A full Video Sales Letter scripted to your voice and built on frameworks that have closed at scale. By the time the product is filmed, the funnel is live.</p>
+        <a href="#contact" class="btn btn-secondary">See the stack <span class="arrow">→</span></a>
+      </div>
+      <div class="feature-visual v2 fade-in">
+        <video class="feature-bg" autoplay loop muted playsinline poster="assets/feat-bg-2.png" data-feat="2">
+          <source src="assets/feat-2.mp4" type="video/mp4">
+        </video>
+        <div class="visual-grid"></div>
+        <div class="mockup-browser">
+          <div class="mockup-chrome">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="url">backline.app/launches/q2</div>
+          </div>
+          <div class="mockup-body">
+            <div class="cal-header">
+              <div class="cal-title">14-Day Launch Sequence</div>
+              <span class="cal-pill">LIVE</span>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-day">M</div><div class="cal-day">T</div><div class="cal-day">W</div><div class="cal-day">T</div><div class="cal-day">F</div><div class="cal-day">S</div><div class="cal-day">S</div>
+              <div class="cal-day scheduled">1</div>
+              <div class="cal-day scheduled">2</div>
+              <div class="cal-day scheduled">3</div>
+              <div class="cal-day scheduled">4</div>
+              <div class="cal-day scheduled">5</div>
+              <div class="cal-day scheduled">6</div>
+              <div class="cal-day scheduled">7</div>
+              <div class="cal-day scheduled">8</div>
+              <div class="cal-day scheduled">9</div>
+              <div class="cal-day scheduled">10</div>
+              <div class="cal-day live">11</div>
+              <div class="cal-day scheduled">12</div>
+              <div class="cal-day scheduled">13</div>
+              <div class="cal-day scheduled">14</div>
+            </div>
+            <div class="cal-legend">
+              <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--accent)"></div>Story scheduled</div>
+              <div class="cal-legend-item"><div class="cal-legend-dot" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"></div>Cart open today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div class="feature-text fade-in">
+        <span class="feature-tag">Launch Engine</span>
+        <h3>14 days of story sequences that convert.</h3>
+        <p>Daily story scripts, hooks, polls, objection handling, urgency stacking. You post. We orchestrate the cadence. Revenue splits automatically through Whop the moment a sale closes.</p>
+        <a href="#contact" class="btn btn-secondary">Walk me through it <span class="arrow">→</span></a>
+      </div>
+      <div class="feature-visual v3 fade-in">
+        <video class="feature-bg" autoplay loop muted playsinline poster="assets/feat-bg-3.png" data-feat="3">
+          <source src="assets/feat-3.mp4" type="video/mp4">
+        </video>
+        <div class="visual-grid"></div>
+        <div class="mockup-browser">
+          <div class="mockup-chrome">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="url">whop.com/dashboard/revenue</div>
+          </div>
+          <div class="mockup-body">
+            <div class="notif-stack">
+              <div class="notif new">
+                <div class="notif-icon">$</div>
+                <div class="notif-text">
+                  <div class="title">New sale — Tier 2 program</div>
+                  <div class="meta">Sarah K. · 2 min ago · auto-split</div>
+                </div>
+                <div class="notif-amount">+$998</div>
+              </div>
+              <div class="notif">
+                <div class="notif-icon">$</div>
+                <div class="notif-text">
+                  <div class="title">New sale — Tier 1 cohort</div>
+                  <div class="meta">Marcus L. · 14 min ago</div>
+                </div>
+                <div class="notif-amount">+$497</div>
+              </div>
+              <div class="notif">
+                <div class="notif-icon">$</div>
+                <div class="notif-text">
+                  <div class="title">New sale — Tier 1 cohort</div>
+                  <div class="meta">Jaime R. · 31 min ago</div>
+                </div>
+                <div class="notif-amount">+$497</div>
+              </div>
+            </div>
+            <div class="stat-bar">
+              <span class="stat-bar-label">Day 11 of launch · live revenue</span>
+              <span class="stat-bar-val">$47,823</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack" style="background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">The stack</span>
+      <h2>Tools we built. <span class="accent">Tools you get.</span></h2>
+      <p class="section-sub">Most agencies bill you for hours. We bill you a percentage of revenue and run our own software on the back end.</p>
+    </div>
+    <div class="stack-grid stagger">
+      <div class="stack-card fade-in">
+        <div class="stack-icon"><img src="assets/stack-1.png" alt="Ghostwriter"></div>
+        <h4>Ghostwriter</h4>
+        <p>Writes sales pages, VSLs, and story sequences in your voice.</p>
+      </div>
+      <div class="stack-card fade-in">
+        <div class="stack-icon"><img src="assets/stack-2.png" alt="Synthesise"></div>
+        <h4>Synthesise</h4>
+        <p>Builds course outlines, modules, and lesson scripts.</p>
+      </div>
+      <div class="stack-card fade-in">
+        <div class="stack-icon"><img src="assets/stack-3.png" alt="Whop Backend"></div>
+        <h4>Whop Backend</h4>
+        <p>Hosts the product, handles checkout, splits revenue automatically.</p>
+      </div>
+      <div class="stack-card fade-in">
+        <div class="stack-icon"><img src="assets/stack-4.png" alt="Launch Playbook"></div>
+        <h4>Launch Playbook</h4>
+        <p>14-day story-driven launch system, refined across every drop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">How it works</span>
+      <h2>From first call<br>to <span class="accent">first payout.</span></h2>
+      <p class="section-sub">Most partnerships go from intro call to live launch in 30-45 days.</p>
+    </div>
+    <div class="process-grid stagger">
+      <div class="process-step fade-in">
+        <div class="process-circle">01</div>
+        <h3>Discovery call</h3>
+        <p>We learn your audience, strengths, and goals.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-circle">02</div>
+        <h3>Offer design</h3>
+        <p>We build the product, the price, the promise.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-circle">03</div>
+        <h3>Production</h3>
+        <p>You film. We write copy, scripts, and the funnel.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-circle">04</div>
+        <h3>Launch</h3>
+        <p>Stories run, sales come in, revenue splits automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mid-cta">
+  <div class="container">
+    <h2 class="fade-in">Stop trading attention<br>for <span class="accent">nothing.</span></h2>
+    <p class="fade-in">Book a 30-minute partnership call. We'll audit your audience, sketch a product, and tell you what it could realistically earn. No pitch, no pressure.</p>
+    <a href="#contact" class="btn btn-primary btn-lg fade-in">Book Your Call <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-eyebrow">FAQ</span>
+      <h2>Questions, <span class="accent">answered.</span></h2>
+    </div>
+    <div class="faq-list">
+      <details class="fade-in"><summary>What does it cost?</summary><p>Nothing upfront. We work on revenue share. Split is agreed on the call.</p></details>
+      <details class="fade-in"><summary>What size audience do I need?</summary><p>10K+ engaged followers is the sweet spot. Engagement matters more than follower count — if your audience actually reads your stuff, we can monetize it.</p></details>
+      <details class="fade-in"><summary>Do I have to film a course?</summary><p>Not always. We design the product format around what fits your audience and your bandwidth — communities, mentorships, and live cohorts often outperform traditional video courses.</p></details>
+      <details class="fade-in"><summary>How long until launch?</summary><p>Most partnerships go from call to first launch in 30-45 days. Production timelines depend on the product format we agree on.</p></details>
+      <details class="fade-in"><summary>What if it flops?</summary><p>If a launch underperforms, we run it again with a different angle. We're partners, not vendors. The infrastructure stays in place for relaunches month over month.</p></details>
+      <details class="fade-in"><summary>What's the revenue split?</summary><p>Negotiated on the discovery call based on audience size, niche, and product type. Most partnerships land in a fair, founder-friendly range.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="footer-cta">
+  <div class="container">
+    <span class="section-eyebrow fade-in">Ready when you are</span>
+    <h2 class="fade-in">Your audience already trusts you.<br><span class="accent">Let Backline monetize it.</span></h2>
+    <a href="mailto:ryan@runbackline.com?subject=Partnership%20Call" class="btn btn-primary btn-lg fade-in">Book a Partnership Call <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-mark"></span>Backline</div>
+      <p>The operating partner behind creator businesses.</p>
+    </div>
+    <div class="footer-meta">
+      <a href="mailto:ryan@runbackline.com">ryan@runbackline.com</a>
+      <span>© 2026 Backline. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Animated revenue counter
+  const counter = document.querySelector('.stat-bar-val');
+  if (counter) {
+    const target = 47823;
+    const duration = 2200;
+    let started = false;
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          const start = performance.now();
+          const tick = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = Math.floor(target * eased);
+            counter.textContent = '$' + val.toLocaleString();
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      });
+    }, { threshold: 0.5 });
+    counterObs.observe(counter);
+  }
+
+  // Sequential calendar day reveal
+  const calDays = document.querySelectorAll('.cal-day.scheduled, .cal-day.live');
+  if (calDays.length) {
+    calDays.forEach(d => { d.style.opacity = '0'; d.style.transform = 'scale(0.85)'; d.style.transition = 'opacity 0.35s, transform 0.35s'; });
+    let calStarted = false;
+    const calObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !calStarted) {
+          calStarted = true;
+          calDays.forEach((d, i) => {
+            setTimeout(() => { d.style.opacity = '1'; d.style.transform = 'scale(1)'; }, i * 70);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    calObs.observe(calDays[0]);
+  }
+
+  // 3D tilt on feature visuals
+  document.querySelectorAll('.feature-visual').forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px) scale(1.01)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+
+  // Magnetic stack icon — subtle pull toward cursor
+  document.querySelectorAll('.stack-card').forEach(card => {
+    const icon = card.querySelector('.stack-icon');
+    if (!icon) return;
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+      const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+      icon.style.transform = `translate(${x * 8}px, ${y * 8}px) scale(1.08) rotate(-3deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      icon.style.transform = '';
+    });
+  });
+
+  // Subtle parallax on hero orb based on mouse
+  const orbCore = document.querySelector('.orbit-core');
+  if (orbCore) {
+    document.querySelector('.hero')?.addEventListener('mousemove', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      orbCore.style.marginLeft = `${x * 40}px`;
+      orbCore.style.marginTop = `${y * 30}px`;
+    });
+  }
+</script>
+
+</body>
+</html>
